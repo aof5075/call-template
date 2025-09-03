@@ -1,1 +1,17 @@
+name: Main CI workflow_call
+on: 
+  push:
+    branches:
+      - main
 
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  run-build: 
+    name: Call Reusable Workflow
+    uses: aof5075/node-template/.github/workflows/node-build-template.yml@main
+    with:
+      node-version: '20'
+      
